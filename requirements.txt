@@ -1,0 +1,36 @@
+# ── Core Data & ML ──────────────────────────────────────────────────────────
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+xgboost>=2.0
+joblib>=1.3
+
+# ── Deep Learning (CPU) ──────────────────────────────────────────────────────
+# If you have a CUDA GPU, replace this with the CUDA-enabled wheel:
+# pip install torch --index-url https://download.pytorch.org/whl/cu118
+torch>=2.0
+
+# ── Experiment Tracking & Tuning ─────────────────────────────────────────────
+mlflow>=2.5
+optuna>=3.3
+
+# ── Explainability ───────────────────────────────────────────────────────────
+shap>=0.42
+
+# ── Visualisation ────────────────────────────────────────────────────────────
+matplotlib>=3.7
+plotly>=5.15
+
+# ── API & Dashboard ──────────────────────────────────────────────────────────
+fastapi>=0.100
+uvicorn>=0.23
+streamlit>=1.25
+
+# ── LLM Integration ──────────────────────────────────────────────────────────
+# google-generativeai is deprecated. Use the new unified SDK instead.
+google-genai>=1.0
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv>=1.0
+holidays>=0.30
+requests>=2.31
