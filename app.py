@@ -39,7 +39,8 @@ st.markdown("Real-time monitoring dashboard powered by XGBoost, Optuna, and Goog
 
 # --- Sidebar ---
 st.sidebar.header("API Configuration")
-api_url = st.sidebar.text_input("FastAPI Endpoint", "http://127.0.0.1:8000/predict")
+default_api_url = os.getenv("API_URL", "http://127.0.0.1:8000/predict")
+api_url = st.sidebar.text_input("FastAPI Endpoint", default_api_url)
 
 st.sidebar.header("Simulate Data Stream")
 st.sidebar.markdown("Select a historical timestamp to simulate a live data feed from the grid.")

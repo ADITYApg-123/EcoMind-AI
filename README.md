@@ -41,8 +41,7 @@ EcoMind AI is a generalized energy analytics framework, validated on the **PJM I
 
 ## Project Structure
 
-```
-ecomind/
+````ecomind/
 ├── data/
 │   ├── raw/                    # PJME_hourly.csv (download separately)
 │   └── processed/              # Feature-engineered CSV
@@ -79,7 +78,7 @@ ecomind/
 ## Quick Start
 
 ### 1. Clone & Install
-```bash
+````bash
 git clone <repo-url>
 cd ecomind
 python -m venv .venv
@@ -88,7 +87,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. Configure Environment
-```bash
+````bash
 copy .env.example .env
 # Edit .env and paste your GEMINI_API_KEY
 ```
@@ -97,13 +96,13 @@ copy .env.example .env
 Download `PJME_hourly.csv` from [Kaggle — PJM Hourly Energy Consumption](https://www.kaggle.com/datasets/robikscube/hourly-energy-consumption) and place it in `data/raw/`.
 
 ### 4. Run the Full Pipeline
-```bash
+````bash
 # (To be filled in as pipeline is built)
 python src/training.py
 ```
 
 ### 5. Launch the Dashboard
-```bash
+````bash
 # API (terminal 1)
 uvicorn api.main:app --reload
 
@@ -112,7 +111,7 @@ streamlit run dashboard/app.py
 ```
 
 ### 6. Or use Docker (one command)
-```bash
+````bash
 docker-compose up --build
 ```
 
@@ -149,3 +148,29 @@ Developed on the **PJM Interconnection hourly energy consumption** dataset (~145
 ---
 
 *Built by Aditya Prakash Gupta — IIT Kharagpur (Mechanical Engineering + Minor in CS&E)*
+
+## How to Run the Project
+
+### Option 1: Docker (Recommended)
+Ensure you have Docker and Docker Compose installed.
+1. Add your `GEMINI_API_KEY` to the `.env` file.
+2. Run the following command in the root directory:
+```bash
+docker-compose up --build
+``
+3. Open the Streamlit dashboard at `http://localhost:8501`.
+
+### Option 2: Local Execution
+If you prefer not to use Docker, you can run the components directly:
+
+1. **Start the FastAPI Backend:**
+```bash
+uvicorn api.main:app --reload
+``
+The API will be available at `http://localhost:8000`.
+
+2. **Start the Streamlit Frontend (in a new terminal):**
+```bash
+streamlit run app.py
+``
+The dashboard will open automatically in your browser.
