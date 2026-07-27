@@ -75,7 +75,7 @@ class GeminiExplainer:
         
         try:
             response = self.client.models.generate_content(
-                model='gemini-2.0-flash',
+                model='gemini-1.5-flash',
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
@@ -86,9 +86,16 @@ class GeminiExplainer:
             return result
             
         except Exception as e:
+            err_str = str(e)
+            if '429' in err_str or 'RESOURCE_EXHAUSTED' in err_str:
+                return {
+                    "root_cause": "Anomaly confirmed by ML model. Gemini API quota temporarily exhausted — analysis will resume automatically.",
+                    "confidence": "Medium (ML only)",
+                    "recommended_action": "Grid deviation detected. Inspect meter data for the flagged timestamp and cross-check with SCADA logs."
+                }
             print(f"Gemini API Error: {e}")
             return {
-                "root_cause": f"API Error: {str(e)}",
+                "root_cause": f"API Error: {err_str}",
                 "confidence": "Low",
                 "recommended_action": "Check API key and network connection."
             }
