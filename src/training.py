@@ -66,8 +66,9 @@ def train_all_models():
                 
             # Log model conditionally based on type (PyTorch vs Scikit-learn vs XGBoost)
             if model_name == 'LSTM':
-                # Model artifact logging for pytorch is slightly more involved, skip for baseline script
                 pass
+            elif model_name == 'XGBoost':
+                mlflow.xgboost.log_model(model.model, "model")
             else:
                 mlflow.sklearn.log_model(model.model, "model")
                 
