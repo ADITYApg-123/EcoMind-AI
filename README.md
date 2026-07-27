@@ -374,7 +374,7 @@ This project is developed as an academic capstone and is available for education
 ## 👤 Author
 
 **Aditya Prakash Gupta**
-- 🎓 IIT Kharagpur — Mechanical Engineering + Minor in Computer Science & Engineering
+- 🎓 IIT Kharagpur — Mechanical Engineering
 - 🏢 1M1B × Microsoft Green Skills & Applied AI Internship (May–July 2026)
 - 🔗 [GitHub](https://github.com/ADITYApg-123)
 
